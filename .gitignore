@@ -6,6 +6,13 @@
 *.swp
 .buildlog/
 .history
+.fvm
+.vscode
+.idea
+.fvmrc
+**/*.g.dart
+**/*.gr.dart
+.env
 
 
 
