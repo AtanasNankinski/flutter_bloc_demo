@@ -1,4 +1,4 @@
-![alt text](/readme_resources/Flutter_Bloc_Demo_App.png)
+![header image](/readme_resources/Flutter_Bloc_Demo_App.png)
 
 # 🔧 _Flutter Bloc Demo_ 🔨
 
@@ -7,6 +7,7 @@ Flutter Bloc Demo is mobile application writen on [Flutter](https://flutter.dev/
 ## Key Features
 **❗❗❗ NOTE: Some of the key features might be missing or not yet fully implemented ❗❗❗**
 ### Main App Features
+- App Icon and SplashScreen.
 - Onboarding screen displayed to the user upon initial app entry.
 - Authentication enforced by auto_router's [guard](https://pub.dev/packages/auto_route#route-guards) functionallity and watched by [dio](https://pub.dev/packages/dio) interceptor.
 - Home Screen with some app information.
@@ -18,6 +19,8 @@ Flutter Bloc Demo is mobile application writen on [Flutter](https://flutter.dev/
 - Bloc state management implemented in the form of [MVI](https://medium.com/@vignarajj/embracing-mvi-architecture-in-flutter-a-comprehensive-guide-df7e4eb16790) architecture.
 - Localization using [intl](https://pub.dev/packages/intl).
 - Proper Theme setup for the application.
+
+![structure image](/readme_resources/app_features.png)
 
 ## App directory structure
 

@@ -6,9 +6,9 @@
 *.swp
 .buildlog/
 .history
-.fvm
-.vscode
-.idea
+.fvm/
+.vscode/
+.idea/
 .fvmrc
 **/*.g.dart
 **/*.gr.dart
@@ -48,7 +48,6 @@ analysis_benchmark.json
 .pub-preload-cache/
 .pub/
 build/
-flutter_*.png
 linked_*.ds
 unlinked.ds
 unlinked_spec.ds
