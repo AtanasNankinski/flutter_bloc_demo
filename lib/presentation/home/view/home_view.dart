@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_bloc_demo/presentation/home/cubit/home_cubit.dart';
 import 'package:flutter_bloc_demo/shared/components/base_scrollable_layout.dart';
 import 'package:flutter_bloc_demo/shared/extentions/iterable.dart';
+import 'package:flutter_bloc_demo/shared/extentions/text.dart';
 
 class HomeView extends StatelessWidget {
   const HomeView({super.key});
@@ -21,8 +22,8 @@ class HomeView extends StatelessWidget {
           Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: <Widget>[
-              Center(child: Text(state.mainText)),
-              Text("Example text: ${state.exampleTextOne}"),
+              Center(child: Text(state.mainText, style: context.bodyLarge())),
+              Text("Example text: ${state.exampleTextOne}", style: context.bodyMedium(),),
               ElevatedButton(
                 onPressed: () {
                   stateNotifier.onAction(HomeUiEvents.setTextOne);

@@ -21,6 +21,7 @@ class AppRouter extends RootStackRouter {
             AutoRoute(path: Routes.secondNested.path, page: SecondNestedRoute.page)
           ],
         ),
+        AutoRoute(path: Routes.timer.path, page: TimerRoute.page),
         AutoRoute(path: Routes.todo.path, page: TodoRoute.page)
       ],
       initial: true
@@ -32,6 +33,7 @@ enum Routes {
   innitial("/", BottomNavigationRoute()),
   home("home", HomeRoute()),
   counter("counter", CounterRoute()),
+  timer("timer", TimerRoute()),
   todo("todo", TodoRoute()),
   firstNested("first_nested", FirstNestedRoute()),
   secondNested("second_nested", SecondNestedRoute());

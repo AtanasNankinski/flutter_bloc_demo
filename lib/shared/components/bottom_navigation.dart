@@ -1,5 +1,7 @@
-import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+
+import 'package:auto_route/auto_route.dart';
+
 import 'package:flutter_bloc_demo/shared/router/router.dart';
 
 @RoutePage()
@@ -12,6 +14,7 @@ class BottomNavigationPage extends StatelessWidget {
       routes: [
         Routes.home.route,
         Routes.counter.route,
+        Routes.timer.route,
         Routes.todo.route
       ],
       transitionBuilder: (_, child, animation) => FadeTransition(opacity: animation, child: child,),
@@ -22,6 +25,7 @@ class BottomNavigationPage extends StatelessWidget {
           items: [
             BottomNavigationBarItem(icon: Icon(Icons.home), label: "Home"),
             BottomNavigationBarItem(icon: Icon(Icons.numbers), label: "Counter"),
+            BottomNavigationBarItem(icon: Icon(Icons.timer), label: "Timer"),
             BottomNavigationBarItem(icon: Icon(Icons.list), label: "Todo's")
           ],
         ),
