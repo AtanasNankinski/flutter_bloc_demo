@@ -1,41 +1,60 @@
+import 'dart:math';
+
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-class CounterCubit extends Cubit<CounterState> {
-  CounterCubit() : super(CounterState(0));
+part 'counter_state.dart';
+part 'counter_events.dart';
 
-  void onAction(CounterUiEvents action) {
-    switch(action) {
-      
-      case CounterUiEvents.incrementCounter:
-        _incrementCounter();
-      case CounterUiEvents.decrementCounter:
-        _decrementCounter();
-      case CounterUiEvents.resetCounter:
-        _resetCounter();
+class CounterCubit extends Cubit<CounterState> {
+  CounterCubit() : super(CounterState(0, CounterStatus.initial, ""));
+
+  Future<void> onAction(CounterUiEvents action) async {
+    try {
+      switch(action) {
+        case IncrementEvent():
+          _incrementCounter();
+        case DecrementEvent():
+          _decrementCounter();
+        case ResetEvent():
+          _resetCounter();
+        case TestErrorEvent():
+          await _testError();
+      }
+    } catch(e, st) {
+      addError(e, st);
     }
   }
 
-  void _incrementCounter() => emit(state.copyWith(state.counterValue + 1));
+  void _incrementCounter() => emit(state.copyWith(counterValue: state.counterValue + 1));
 
-  void _decrementCounter() => emit(state.copyWith(state.counterValue - 1));
+  void _decrementCounter() => emit(state.copyWith(counterValue: state.counterValue - 1));
 
-  void _resetCounter() => emit(state.copyWith(0));
-}
+  void _resetCounter() => emit(state.copyWith(counterValue: 0));
 
-class CounterState extends Equatable {
-  final int counterValue;
+  Future<void> _testError() async {
+    emit(state.copyWith(status: CounterStatus.loading));
 
-  const CounterState(this.counterValue);
+    if(state.errorText.isNotEmpty) {
+      emit(state.copyWith(errorText: ""));
+    }
 
-  CounterState copyWith(int? counterValue) => CounterState(counterValue ?? this.counterValue);
-  
+    await Future.delayed(Duration(seconds: 3));
+
+    final random = Random();
+    bool randomBool = random.nextBool();
+
+    if(randomBool) {
+      throw Exception("Test Error Text!");
+    }
+
+    emit(state.copyWith(status: CounterStatus.success));
+  }
+
   @override
-  List<Object?> get props => [counterValue];
-}
+  void onError(Object error, StackTrace stackTrace) {
+    emit(state.copyWith(status: CounterStatus.failure, errorText: error.toString()));
 
-enum CounterUiEvents {
-  incrementCounter,
-  decrementCounter,
-  resetCounter,
+    super.onError(error, stackTrace);
+  }
 }

@@ -29,19 +29,19 @@ class CounterView extends StatelessWidget {
                 children: [
                   ElevatedButton(
                     onPressed: () {
-                      stateNotifier.onAction(CounterUiEvents.incrementCounter);
+                      stateNotifier.onAction(IncrementEvent());
                     },
                     child: Text("+"),
                   ),
                   ElevatedButton(
                     onPressed: () {
-                      stateNotifier.onAction(CounterUiEvents.resetCounter);
+                      stateNotifier.onAction(ResetEvent());
                     },
                     child: Text("Reset"),
                   ),
                   ElevatedButton(
                     onPressed: () {
-                      stateNotifier.onAction(CounterUiEvents.decrementCounter);
+                      stateNotifier.onAction(DecrementEvent());
                     },
                     child: Text("-"),
                   ),

@@ -9,4 +9,5 @@ class DemoAppColors {
 
   //Text Colors
   static final defaultTextColor = Colors.black;
+  static final errorTextColor = Colors.red;
 }
