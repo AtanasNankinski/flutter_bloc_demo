@@ -1,6 +1,12 @@
-![header image](/readme_resources/Flutter_Bloc_Demo_App.png)
+<p align="center">
+  <img src="./readme_resources/Flutter_Bloc_Demo_App.png" alt="HeaderImage">
+</p>
 
-# 🔧 _Flutter Bloc Demo_ 🔨
+<p align="center">
+  <img src="https://img.shields.io/badge/WIP-red?label=status" alt="Static Badge">
+</p>
+
+# 🔧 _Flutter Bloc Demo_ 🔨 
 
 Flutter Bloc Demo is mobile application writen on [Flutter](https://flutter.dev/) that aims to implements simple features using [Bloc state management](https://bloclibrary.dev/), proper architectural and design patterns. By implementing simple features it is easier to trace the implementation and use of the overall architecture, making it perfect as sample app for future references.  
 
