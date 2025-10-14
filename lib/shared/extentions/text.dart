@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import 'package:flutter_bloc_demo/shared/style/colors.dart';
 
 extension TextExtention on BuildContext {

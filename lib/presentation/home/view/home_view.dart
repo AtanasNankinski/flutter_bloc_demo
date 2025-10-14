@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_bloc_demo/presentation/auth/cubit/auth_cubit.dart';
 
 import 'package:flutter_bloc_demo/presentation/home/cubit/home_cubit.dart';
 import 'package:flutter_bloc_demo/shared/components/base_scrollable_layout.dart';
@@ -37,6 +38,20 @@ class HomeView extends StatelessWidget {
                 child: Text("Reset Example Text"),
               ),
               Divider(height: 2,),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    ElevatedButton(
+                      onPressed: () {
+                        context.read<AuthCubit>().onAction(LogoutEvent());
+                      },
+                      child: Text("Logout"),
+                    ),
+                  ],
+                ),
+              ),
             ].divideWith(SizedBox(height: 16,)).toList(),
           ),
       ),
