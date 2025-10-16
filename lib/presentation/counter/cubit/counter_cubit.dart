@@ -1,16 +1,20 @@
 import 'dart:math';
 
 import 'package:equatable/equatable.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
+
+import 'package:flutter_bloc_demo/shared/core/base/base_cubit.dart';
+import 'package:flutter_bloc_demo/shared/core/base/base_state.dart';
+import 'package:flutter_bloc_demo/shared/error/error.dart';
+import 'package:flutter_bloc_demo/shared/utils/common.dart';
 
 part 'counter_state.dart';
 part 'counter_events.dart';
 
-class CounterCubit extends Cubit<CounterState> {
-  CounterCubit() : super(CounterState(0, CounterStatus.initial, ""));
+class CounterCubit extends BaseCubit<CounterState> {
+  CounterCubit() : super(CounterState(0, UiState.normal));
 
   Future<void> onAction(CounterUiEvents action) async {
-    try {
+    await execute(() async {
       switch(action) {
         case IncrementEvent():
           _incrementCounter();
@@ -21,9 +25,7 @@ class CounterCubit extends Cubit<CounterState> {
         case TestErrorEvent():
           await _testError();
       }
-    } catch(e, st) {
-      addError(e, st);
-    }
+    });
   }
 
   void _incrementCounter() => emit(state.copyWith(counterValue: state.counterValue + 1));
@@ -33,28 +35,32 @@ class CounterCubit extends Cubit<CounterState> {
   void _resetCounter() => emit(state.copyWith(counterValue: 0));
 
   Future<void> _testError() async {
-    emit(state.copyWith(status: CounterStatus.loading));
-
-    if(state.errorText.isNotEmpty) {
-      emit(state.copyWith(errorText: ""));
-    }
-
-    await Future.delayed(Duration(seconds: 3));
+    await Future.delayed(Duration(milliseconds: AppUtils.delayDurationMilliseconds));
 
     final random = Random();
     bool randomBool = random.nextBool();
 
     if(randomBool) {
-      throw Exception("Test Error Text!");
+      throw TestException();
     }
-
-    emit(state.copyWith(status: CounterStatus.success));
   }
 
   @override
   void onError(Object error, StackTrace stackTrace) {
-    emit(state.copyWith(status: CounterStatus.failure, errorText: error.toString()));
+    final exception = DemoAppException.generate(error);
+    final appError = AppError(exception.getTitle(exception as ExceptionDataMixin) ?? "", exception.getDescription(exception as ExceptionDataMixin) ?? "");
+    emit(state.copyWith(uiState: UiState.error, error: appError));
 
     super.onError(error, stackTrace);
+  }
+  
+  @override
+  void onActionCompleted() {
+    emit(CounterState(state.counterValue, UiState.normal, null));
+  }
+  
+  @override
+  void onLoading() {
+    emit(state.copyWith(uiState: UiState.loading));
   }
 }

@@ -1,86 +1,62 @@
 import 'package:equatable/equatable.dart';
 
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_bloc_demo/data/model/user.dart';
+import 'package:flutter_bloc_demo/domain/repository/auth_repository.dart';
+import 'package:flutter_bloc_demo/shared/core/base/base_cubit.dart';
+import 'package:flutter_bloc_demo/shared/core/base/base_state.dart';
+import 'package:flutter_bloc_demo/shared/error/error.dart';
 
-class AuthCubit extends Cubit<AuthState> {
-  AuthCubit() : super(AuthState(null, AuthStatus.normal));
+part 'auth_state.dart';
+part 'auth_event.dart';
 
-  void onAction(AuthEvents action) {
-    try {
-      emit(state.copyWith(status: AuthStatus.loading));
+class AuthCubit extends BaseCubit<AuthState> {
+  final AuthRepository _authRepository;
 
+  AuthCubit(this._authRepository) : super(AuthState(null, UiState.normal));
+
+  Future<void> onAction(AuthEvents action) async {
+    await execute(() async {
       switch(action) {
-        case LoginEvent():
-          _login();
+        case LoginEvent(:var email ,:var password):
+          await _login(email, password);
         case LogoutEvent():
-          _logout();
+          await _logout();
       }
-    } catch(e, st) {
-      addError(e, st);
+    });
+  }
+
+  Future<void> _login(String email, String password) async {
+    if(email.isEmpty || password.isEmpty) {
+      throw InvalidCredentialsException();
     }
+    final user = await _authRepository.login(email, password);
+
+    emit(state.copyWith(user: user));
   }
 
-  void _login() async {
-    final User user = User(
-      "TestUser",
-      "testuser@test.com",
-      18
-    );
+  Future<void> _logout() async {
+    await _authRepository.logout();
 
-    //await Future.delayed(Duration(seconds: 2));
-
-    emit(state.copyWith(user: user, status: AuthStatus.normal));
-  }
-
-  void _logout() async {
-    //await Future.delayed(Duration(seconds: 2));
-
-    emit(AuthState(null, AuthStatus.normal));
+    emit(AuthState(null, state.uiState));
   }
 
   @override
   void onError(Object error, StackTrace stackTrace) {
-    emit(state.copyWith(status: AuthStatus.error));
+    final exception = DemoAppException.generate(error);
+    final appError = AppError(exception.getTitle(exception as ExceptionDataMixin) ?? "", exception.getDescription(exception as ExceptionDataMixin) ?? "");
+
+    emit(state.copyWith(uiState: UiState.error, error: appError));
 
     super.onError(error, stackTrace);
   }
-}
-
-class AuthState extends Equatable {
-  final User? user;
-  final AuthStatus status;
-
-  const AuthState(this.user, this.status);
-
-  bool isAuthenticated() => user != null;
-
-  AuthState copyWith({
-    User? user,
-    AuthStatus? status,
-  }) => AuthState(
-    user ?? this.user,
-    status ?? this.status
-  );
-
+  
   @override
-  List<Object?> get props => [user, status];
-}
-
-enum AuthStatus {
-  normal,
-  loading,
-  error,
-}
-
-sealed class AuthEvents {
-  AuthEvents();
-}
-
-final class LoginEvent extends AuthEvents {
-  LoginEvent();
-}
-
-final class LogoutEvent extends AuthEvents {
-  LogoutEvent();
+  void onActionCompleted() {
+    emit(AuthState(state.user, UiState.normal, null));
+  }
+  
+  @override
+  void onLoading() {
+    emit(state.copyWith(uiState: UiState.loading));
+  }
 }

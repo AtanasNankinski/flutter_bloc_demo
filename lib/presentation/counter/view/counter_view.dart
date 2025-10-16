@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'package:flutter_bloc_demo/presentation/counter/cubit/counter_cubit.dart';
 import 'package:flutter_bloc_demo/shared/components/base_scrollable_layout.dart';
+import 'package:flutter_bloc_demo/shared/core/base/base_bloc_builder.dart';
 import 'package:flutter_bloc_demo/shared/extentions/iterable.dart';
 import 'package:flutter_bloc_demo/shared/router/router.dart';
 
@@ -18,7 +19,7 @@ class CounterView extends StatelessWidget {
     return BaseScrollableLayout(
       padding: EdgeInsets.all(16),
       title: Text("Counter"),
-      child: BlocBuilder<CounterCubit, CounterState>(
+      child: BaseBlocBuilder<CounterCubit, CounterState>(
         builder:(context, state) {
           return Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -30,20 +31,20 @@ class CounterView extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   ElevatedButton(
-                    onPressed: () {
-                      stateNotifier.onAction(IncrementEvent());
+                    onPressed: () async {
+                      await stateNotifier.onAction(IncrementEvent());
                     },
                     child: Text("+"),
                   ),
                   ElevatedButton(
-                    onPressed: () {
-                      stateNotifier.onAction(ResetEvent());
+                    onPressed: () async {
+                      await stateNotifier.onAction(ResetEvent());
                     },
                     child: Text("Reset"),
                   ),
                   ElevatedButton(
-                    onPressed: () {
-                      stateNotifier.onAction(DecrementEvent());
+                    onPressed: () async {
+                      await stateNotifier.onAction(DecrementEvent());
                     },
                     child: Text("-"),
                   ),

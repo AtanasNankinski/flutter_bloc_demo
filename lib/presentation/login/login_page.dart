@@ -5,8 +5,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_bloc_demo/presentation/auth/cubit/auth_cubit.dart';
 
 import 'package:flutter_bloc_demo/shared/components/base_scrollable_layout.dart';
+import 'package:flutter_bloc_demo/shared/core/base/base_state.dart';
 import 'package:flutter_bloc_demo/shared/extentions/text.dart';
-import 'package:flutter_bloc_demo/shared/router/router.dart';
 
 @RoutePage()
 class LoginPage extends StatelessWidget {
@@ -21,28 +21,26 @@ class LoginPage extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.center,
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            ...switch(state.status) {
-              AuthStatus.normal => [
+            ...switch(state.uiState) {
+              UiState.normal => [
                 ElevatedButton(
-                  onPressed: () {
-                    context.read<AuthCubit>().onAction(LoginEvent());
-                    Routes.loggedIn.push(context);
+                  onPressed: () async {
+                    await context.read<AuthCubit>().onAction(LoginEvent("test.email@test.com", "1234567890"));
                   }, 
                   child: Text("Login"),
                 ),
               ],
-              AuthStatus.loading => [
+              UiState.loading => [
                 CircularProgressIndicator(),
               ],
-              AuthStatus.error => [
+              UiState.error => [
                 ElevatedButton(
-                  onPressed: () {
-                    context.read<AuthCubit>().onAction(LoginEvent());
-                    Routes.loggedIn.push(context);
+                  onPressed: () async {
+                    await context.read<AuthCubit>().onAction(LoginEvent("test.email@test.com", "1234567890"));
                   }, 
                   child: Text("Login"),
                 ),
-                Text("Error Occured", style: context.largeError(),)
+                Text("Error Occured", style: context.largeError,)
               ],
             },
           ],

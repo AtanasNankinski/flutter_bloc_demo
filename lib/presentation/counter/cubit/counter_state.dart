@@ -1,25 +1,16 @@
 part of 'counter_cubit.dart';
 
-class CounterState extends Equatable {
+class CounterState extends BaseState with EquatableMixin {
   final int counterValue;
-  final CounterStatus status;
-  final String errorText;
 
-  const CounterState(this.counterValue, this.status, this.errorText);
+  const CounterState(this.counterValue, super.uiState, [super.error]);
 
-  CounterState copyWith({int? counterValue, CounterStatus? status, String? errorText}) => CounterState(
+  CounterState copyWith({int? counterValue, UiState? uiState, AppError? error}) => CounterState(
     counterValue ?? this.counterValue,
-    status ?? this.status,
-    errorText ?? this.errorText
+    uiState ?? this.uiState,
+    error ?? this.error
   );
   
   @override
-  List<Object?> get props => [counterValue, status, errorText];
-}
-
-enum CounterStatus {
-  initial,
-  loading,
-  success,
-  failure
+  List<Object?> get props => [counterValue, uiState, error];
 }

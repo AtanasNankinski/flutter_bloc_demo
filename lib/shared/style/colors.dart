@@ -7,7 +7,10 @@ class DemoAppColors {
   static final bottomNavBarColor = Colors.deepPurpleAccent;
   static final navBarIconBg = Colors.white;
 
-  //Text Colors
+  // Text Colors
   static final defaultTextColor = Colors.black;
   static final errorTextColor = Colors.red;
+
+  // Components colors
+  static final modalBarrierColor = Color(0x80FFFFFF);
 }

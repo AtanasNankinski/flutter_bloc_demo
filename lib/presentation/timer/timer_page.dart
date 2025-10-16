@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import 'package:flutter_bloc_demo/data/repository/timer_repository.dart';
+import 'package:flutter_bloc_demo/data/repository/timer_repository_impls.dart';
 import 'package:flutter_bloc_demo/data/services/ticker.dart';
 import 'package:flutter_bloc_demo/domain/repository/timer_repository.dart';
 import 'package:flutter_bloc_demo/presentation/timer/cubit/timer_bloc.dart';

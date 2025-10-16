@@ -80,6 +80,7 @@ lib/
 | [get_it](https://pub.dev/packages/get_it) |  |
 | [injectable](https://pub.dev/packages/injectable) |  |
 | [json_serializable](https://pub.dev/packages/json_serializable) |  |
+| [uuid](https://pub.dev/packages/uuid) | ^4.5.1 |
 
 ## Installation and Usage
 

@@ -14,7 +14,7 @@ class TimerText extends StatelessWidget {
       padding: EdgeInsets.symmetric(vertical: 24),
       child: Text(
         "$minutesStr:$secondsStr",
-        style: context.headlineLarge(),
+        style: context.headlineLarge,
       ),
     );
   }
