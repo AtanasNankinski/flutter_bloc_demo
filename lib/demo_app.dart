@@ -24,10 +24,10 @@ class DemoApp extends StatelessWidget {
     return MultiBlocProvider(
       providers: [
         BlocProvider<ErrorCubit>(
-          create: (_) => ErrorCubit(),
+          create: (_) => getIt<ErrorCubit>(),
         ),
         BlocProvider<LoadingCubit>(
-          create: (_) => LoadingCubit(),
+          create: (_) => getIt<LoadingCubit>(),
         ),
         BlocProvider.value(
           value: _authCubit,

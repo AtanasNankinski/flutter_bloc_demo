@@ -5,6 +5,7 @@ import 'package:equatable/equatable.dart';
 
 import 'package:flutter_bloc_demo/shared/extentions/common.dart';
 import 'package:flutter_bloc_demo/shared/style/colors.dart';
+import 'package:injectable/injectable.dart';
 
 part 'loading_cubit.dart';
 

@@ -1,17 +1,19 @@
-import 'dart:math';
-
 import 'package:equatable/equatable.dart';
+import 'package:injectable/injectable.dart';
 
+import 'package:flutter_bloc_demo/domain/repository/testing_repository.dart';
 import 'package:flutter_bloc_demo/shared/core/base/base_cubit.dart';
 import 'package:flutter_bloc_demo/shared/core/base/base_state.dart';
 import 'package:flutter_bloc_demo/shared/error/error.dart';
-import 'package:flutter_bloc_demo/shared/utils/common.dart';
 
 part 'counter_state.dart';
 part 'counter_events.dart';
 
+@injectable
 class CounterCubit extends BaseCubit<CounterState> {
-  CounterCubit() : super(CounterState(0, UiState.normal));
+  final TestingRepository _testingRepository;
+
+  CounterCubit(this._testingRepository) : super(CounterState(0, UiState.normal));
 
   Future<void> onAction(CounterUiEvents action) async {
     await execute(() async {
@@ -34,16 +36,7 @@ class CounterCubit extends BaseCubit<CounterState> {
 
   void _resetCounter() => emit(state.copyWith(counterValue: 0));
 
-  Future<void> _testError() async {
-    await Future.delayed(Duration(milliseconds: AppUtils.delayDurationMilliseconds));
-
-    final random = Random();
-    bool randomBool = random.nextBool();
-
-    if(randomBool) {
-      throw TestException();
-    }
-  }
+  Future<void> _testError() async => await _testingRepository.errorRoulette();
 
   @override
   void onError(Object error, StackTrace stackTrace) {

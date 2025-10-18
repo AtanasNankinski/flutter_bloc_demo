@@ -1,5 +1,6 @@
 part of 'loading_wrapper.dart';
 
+@injectable
 class LoadingCubit extends Cubit<LoadingState> {
   LoadingCubit() : super(LoadingState(false));
   

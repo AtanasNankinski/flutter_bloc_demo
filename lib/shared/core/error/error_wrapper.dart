@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_bloc_demo/shared/error/error.dart';
 import 'package:flutter_bloc_demo/shared/extentions/common.dart';
 import 'package:flutter_bloc_demo/shared/style/colors.dart';
+import 'package:injectable/injectable.dart';
 
 part 'error_cubit.dart';
 

@@ -1,5 +1,6 @@
 part of 'error_wrapper.dart';
 
+@injectable
 class ErrorCubit extends Cubit<AppError?> {
   ErrorCubit() : super(null);
 

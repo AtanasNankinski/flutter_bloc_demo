@@ -6,6 +6,7 @@ import 'package:injectable/injectable.dart';
 import 'package:flutter_bloc_demo/shared/router/guard.dart';
 import 'package:flutter_bloc_demo/shared/router/router.gr.dart';
 
+//TODO Implement DI when solution for weird behavior is found
 @AutoRouterConfig()
 class AppRouter extends RootStackRouter {
   final AuthGuard authGuard;
