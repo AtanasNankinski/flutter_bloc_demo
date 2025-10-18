@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+import 'package:injectable/injectable.dart';
 
 import 'package:flutter_bloc_demo/data/model/user.dart';
 import 'package:flutter_bloc_demo/domain/repository/auth_repository.dart';
@@ -9,6 +10,7 @@ import 'package:flutter_bloc_demo/shared/error/error.dart';
 part 'auth_state.dart';
 part 'auth_event.dart';
 
+@injectable
 class AuthCubit extends BaseCubit<AuthState> {
   final AuthRepository _authRepository;
 

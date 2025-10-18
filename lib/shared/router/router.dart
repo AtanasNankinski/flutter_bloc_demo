@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:auto_route/auto_route.dart';
+import 'package:injectable/injectable.dart';
 
 import 'package:flutter_bloc_demo/shared/router/guard.dart';
 import 'package:flutter_bloc_demo/shared/router/router.gr.dart';
