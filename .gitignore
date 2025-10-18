@@ -12,6 +12,7 @@
 .fvmrc
 **/*.g.dart
 **/*.gr.dart
+**/*.config.dart
 .env
 
 

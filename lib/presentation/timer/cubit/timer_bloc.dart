@@ -2,12 +2,14 @@ import 'dart:async';
 
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:injectable/injectable.dart';
 
 import 'package:flutter_bloc_demo/domain/repository/timer_repository.dart';
 
 part 'timer_state.dart';
 part 'timer_event.dart';
 
+@injectable
 class TimerBloc extends Bloc<TimerEvent, TimerState> {
   final TimerRepository _repository;
 

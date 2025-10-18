@@ -10,6 +10,15 @@ class AppError extends Equatable {
   
   @override
   List<Object?> get props => [title, description];
+  
+  factory AppError.fromException(Object error) {
+    final exception = DemoAppException.generate(error);
+
+    return AppError(
+      exception.getTitle(exception as ExceptionDataMixin) ?? "",
+      exception.getDescription(exception as ExceptionDataMixin) ?? "",
+    );
+  }
 }
 
 class DemoAppException implements Exception {
