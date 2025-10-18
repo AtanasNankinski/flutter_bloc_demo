@@ -77,8 +77,8 @@ lib/
 | [intl](https://pub.dev/packages/intl) |  |
 | [equatable](https://pub.dev/packages/equatable) | ^2.0.7 |
 | [dio](https://pub.dev/packages/dio) |  |
-| [get_it](https://pub.dev/packages/get_it) |  |
-| [injectable](https://pub.dev/packages/injectable) |  |
+| [get_it](https://pub.dev/packages/get_it) | ^8.2.0 |
+| [injectable](https://pub.dev/packages/injectable) | ^2.5.2 |
 | [json_serializable](https://pub.dev/packages/json_serializable) |  |
 | [uuid](https://pub.dev/packages/uuid) | ^4.5.1 |
 
