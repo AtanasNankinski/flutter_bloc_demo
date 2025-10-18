@@ -47,9 +47,7 @@ class CounterCubit extends BaseCubit<CounterState> {
 
   @override
   void onError(Object error, StackTrace stackTrace) {
-    final exception = DemoAppException.generate(error);
-    final appError = AppError(exception.getTitle(exception as ExceptionDataMixin) ?? "", exception.getDescription(exception as ExceptionDataMixin) ?? "");
-    emit(state.copyWith(uiState: UiState.error, error: appError));
+    emit(state.copyWith(uiState: UiState.error, error: AppError.fromException(error)));
 
     super.onError(error, stackTrace);
   }

@@ -1,5 +1,3 @@
-import 'package:uuid/uuid.dart';
-
 class User {
   final String uuid;
   final String username;
