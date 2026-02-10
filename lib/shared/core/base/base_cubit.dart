@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'package:flutter_bloc_demo/shared/core/base/base_state.dart';
+import 'package:flutter_bloc_demo/shared/error/error.dart';
 
 abstract class BaseCubit<T extends BaseState> extends Cubit<T> {
   BaseCubit(super.initialState);
@@ -13,6 +14,8 @@ abstract class BaseCubit<T extends BaseState> extends Cubit<T> {
       await action();
       onActionCompleted();
     } catch(e, st) {
+      final error = AppError.fromException(e);
+      emit(state.failure(error) as T);
       addError(e, st);
     } finally {
       if(state.uiState == UiState.error) {
@@ -24,7 +27,11 @@ abstract class BaseCubit<T extends BaseState> extends Cubit<T> {
     }
   }
 
-  void onLoading();
+  void onLoading() {
+    emit(state.loading() as T);
+  }
 
-  void onActionCompleted();
+  void onActionCompleted() {
+    emit(state.normal() as T);
+  }
 }

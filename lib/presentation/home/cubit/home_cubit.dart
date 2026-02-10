@@ -25,16 +25,6 @@ class HomeCubit extends BaseCubit<HomeState> {
   void _setTextOne() => emit(state.copyWith(exampleTextOne: "Example text one is set!"));
 
   void _resetTextOne() => emit(state.copyWith(exampleTextOne: ""));
-  
-  @override
-  void onActionCompleted() {
-    emit(state.copyWith(uiState: UiState.normal));
-  }
-  
-  @override
-  void onLoading() {
-    emit(state.copyWith(uiState: UiState.loading));
-  }
 }
 
 class HomeState extends BaseState with EquatableMixin {
@@ -48,6 +38,7 @@ class HomeState extends BaseState with EquatableMixin {
     [super.error]
   );
 
+  @override
   HomeState copyWith({String? mainText, String? exampleTextOne, UiState? uiState, AppError? error}) {
     return HomeState(
       mainText ?? this.mainText,

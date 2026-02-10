@@ -5,6 +5,7 @@ class CounterState extends BaseState with EquatableMixin {
 
   const CounterState(this.counterValue, super.uiState, [super.error]);
 
+  @override
   CounterState copyWith({int? counterValue, UiState? uiState, AppError? error}) => CounterState(
     counterValue ?? this.counterValue,
     uiState ?? this.uiState,

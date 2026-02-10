@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+import 'package:flutter_bloc_demo/data/repository/testing_repository_impl.dart';
 import 'package:injectable/injectable.dart';
 
 import 'package:flutter_bloc_demo/domain/repository/testing_repository.dart';
@@ -38,20 +39,5 @@ class CounterCubit extends BaseCubit<CounterState> {
 
   Future<void> _testError() async => await _testingRepository.errorRoulette();
 
-  @override
-  void onError(Object error, StackTrace stackTrace) {
-    emit(state.copyWith(uiState: UiState.error, error: AppError.fromException(error)));
-
-    super.onError(error, stackTrace);
-  }
-  
-  @override
-  void onActionCompleted() {
-    emit(CounterState(state.counterValue, UiState.normal, null));
-  }
-  
-  @override
-  void onLoading() {
-    emit(state.copyWith(uiState: UiState.loading));
-  }
+  void test() => TestingRepositoryImpl().test();
 }

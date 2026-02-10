@@ -41,24 +41,4 @@ class AuthCubit extends BaseCubit<AuthState> {
 
     emit(AuthState(null, state.uiState));
   }
-
-  @override
-  void onError(Object error, StackTrace stackTrace) {
-    final exception = DemoAppException.generate(error);
-    final appError = AppError(exception.getTitle(exception as ExceptionDataMixin) ?? "", exception.getDescription(exception as ExceptionDataMixin) ?? "");
-
-    emit(state.copyWith(uiState: UiState.error, error: appError));
-
-    super.onError(error, stackTrace);
-  }
-  
-  @override
-  void onActionCompleted() {
-    emit(AuthState(state.user, UiState.normal, null));
-  }
-  
-  @override
-  void onLoading() {
-    emit(state.copyWith(uiState: UiState.loading));
-  }
 }

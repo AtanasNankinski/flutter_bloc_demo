@@ -7,6 +7,7 @@ class AuthState extends BaseState with EquatableMixin {
 
   bool isAuthenticated() => user != null;
 
+  @override
   AuthState copyWith({
     User? user,
     UiState? uiState,
